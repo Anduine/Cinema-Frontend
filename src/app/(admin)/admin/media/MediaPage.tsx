@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { getMediaList, deleteMedia } from "@/services/media.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import { MediaItem } from "@/types/MediaItem";
-import MediaTable from "@/components/ui/AdminComponents/Tables/MediaTable/MediaTable";
+import MediaTable from "@/components/ui/admin-components/Tables/MediaTable/MediaTable";
 import CircleTimer from "@/components/ui/CircleTimer/CircleTimer";
 import styles from "../AdminPage.module.css";
 

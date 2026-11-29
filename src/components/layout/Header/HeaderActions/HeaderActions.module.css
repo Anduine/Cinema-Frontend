@@ -32,7 +32,7 @@
 
   padding: 4px 16px;
 
-  border: none;
+  border: solid 2px #00000000;
   border-radius: 4px;
 
   background-color: var(--bg-card);
@@ -43,4 +43,8 @@
   cursor: pointer;
 
   transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--accent-hover);
+  }
 }

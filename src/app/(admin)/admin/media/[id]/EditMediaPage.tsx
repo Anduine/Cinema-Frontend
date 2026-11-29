@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { getMediaDetailById, updateMedia } from "@/services/media.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import { MediaDetail } from "@/types/MediaDetail";
-import MediaForm from "@/components/ui/AdminComponents/Forms/MediaForm/MediaForm";
+import MediaForm from "@/components/ui/admin-components/Forms/MediaForm/MediaForm";
 import styles from "../../AdminPage.module.css";
 
 interface Props {

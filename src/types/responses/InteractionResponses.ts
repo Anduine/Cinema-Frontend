@@ -31,3 +31,11 @@ export interface RatingResponse {
 export interface WatchProgressResponse {
   data: { mediaID: string; episodeID: string; translationID: number; progressSeconds: number; isCompleted: boolean };
 }
+
+export interface UserListResponse {
+  data: User[];
+  TotalItems: number;
+  TotalPages: number;
+  Page: number;
+  Limit: number;
+}

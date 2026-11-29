@@ -10,7 +10,7 @@ interface Props {
   handleDelete: (id: string, title: string) => void;
 }
 
-const MediaTable = ({ mediaItems, handleDelete }: Props) => {
+function MediaTable({ mediaItems, handleDelete }: Props) {
   if (mediaItems.length === 0) {
     return <div className={stylesTable.empty}>Медіа відсутні</div>;
   }
@@ -39,6 +39,7 @@ const MediaTable = ({ mediaItems, handleDelete }: Props) => {
                   height={150}
                   nextImage={false}
                   className={styles.miniPoster}
+                  fallbackText="Немає постеру"
                 />
               </td>
               <td>
@@ -73,5 +74,5 @@ const MediaTable = ({ mediaItems, handleDelete }: Props) => {
       </table>
     </div>
   );
-};
+}
 export default MediaTable;

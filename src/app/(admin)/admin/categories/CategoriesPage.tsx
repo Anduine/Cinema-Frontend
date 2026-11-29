@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getCategories } from "@/services/categories.service";
 import { Category } from "@/types";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import CategoriesTable from "@/components/ui/AdminComponents/Tables/CategoriesTable/CategoriesTable";
+import CategoriesTable from "@/components/ui/admin-components/Tables/CategoriesTable/CategoriesTable";
 import CircleTimer from "@/components/ui/CircleTimer/CircleTimer";
 import styles from "../AdminPage.module.css";
 

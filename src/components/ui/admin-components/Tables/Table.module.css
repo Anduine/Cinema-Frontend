@@ -72,7 +72,7 @@
   border-color: currentColor;
 
   background: none;
-  color: var(--color-error);
+  color: var(--color-error-text);
   font-size: inherit;
   cursor: pointer;
   transition: opacity 0.2s;

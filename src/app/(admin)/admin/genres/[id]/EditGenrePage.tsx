@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { getGenreById, getGenresByCategory, updateGenre } from "@/services/genres.service";
 import { PAGES } from "@/config/pages.config";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import GenreForm from "@/components/ui/AdminComponents/Forms/GenreForm/GenreForm";
+import GenreForm from "@/components/ui/admin-components/Forms/GenreForm/GenreForm";
 import { getCategories } from "@/services/categories.service";
 import { Category, Genre } from "@/types";
 import styles from "../../AdminPage.module.css";

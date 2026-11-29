@@ -7,7 +7,7 @@ import { getAllGenres, deleteGenre } from "@/services/genres.service";
 import { Category } from "@/types";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import CircleTimer from "@/components/ui/CircleTimer/CircleTimer";
-import GenresTable from "@/components/ui/AdminComponents/Tables/GenresTable/GenresTable";
+import GenresTable from "@/components/ui/admin-components/Tables/GenresTable/GenresTable";
 import styles from "../AdminPage.module.css";
 
 function GenresPage() {

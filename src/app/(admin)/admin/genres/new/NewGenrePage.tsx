@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { createGenre } from "@/services/genres.service";
 import { getCategories } from "@/services/categories.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import GenreForm from "@/components/ui/AdminComponents/Forms/GenreForm/GenreForm";
+import GenreForm from "@/components/ui/admin-components/Forms/GenreForm/GenreForm";
 import { Category, Genre } from "@/types";
 import styles from "../../AdminPage.module.css";
 

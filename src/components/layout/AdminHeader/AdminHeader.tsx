@@ -21,6 +21,9 @@ const AdminHeader = () => {
           <Link href={PAGES.ADMIN.TRANSLATIONS} className={styles.navButton}>
             Озвучки
           </Link>
+          <Link href={PAGES.ADMIN.USERS} className={styles.navButton}>
+            Юзери
+          </Link>
         </nav>
         <div className={styles.actions}>
           <Link href="/">

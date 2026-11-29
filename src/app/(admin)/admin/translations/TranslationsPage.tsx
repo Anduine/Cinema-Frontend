@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { deleteTranslation, getAllTranslations } from "@/services/translations.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import CircleTimer from "@/components/ui/CircleTimer/CircleTimer";
-import TranslationsTable from "@/components/ui/AdminComponents/Tables/TranslationsTable/TranslationsTable";
+import TranslationsTable from "@/components/ui/admin-components/Tables/TranslationsTable/TranslationsTable";
 import styles from "../AdminPage.module.css";
 import { Translation } from "@/types";
 

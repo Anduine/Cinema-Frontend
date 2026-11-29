@@ -1,5 +1,5 @@
 import { getMediaDetailById } from "@/services/media.service";
-import ContentManagerPage from "@/components/ui/AdminComponents/ContentManager/ContentManagerPage";
+import ContentManagerPage from "@/components/ui/admin-components/ContentManager/ContentManagerPage";
 
 export async function generateMetadata() {
   return {

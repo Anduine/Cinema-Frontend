@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { Translation } from "@/types";
 import { getTranslationById, updateTranslation } from "@/services/translations.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import { TranslationForm } from "@/components/ui/AdminComponents/Forms/TranslationForm/TranslationForm";
+import { TranslationForm } from "@/components/ui/admin-components/Forms/TranslationForm/TranslationForm";
 import styles from "../../AdminPage.module.css";
 
 interface Props {

@@ -28,8 +28,11 @@ export const PAGES = {
     TRANSLATIONS: "/admin/translations",
     TRANSLATIONS_NEW: "/admin/translations/new",
     TRANSLATIONS_EDIT: (id: number) => `/admin/translations/${id}`,
-    VIDEO_UPLOAD: "/admin/video/upload",
 
     CONTENT_MANAGER: (id: string) => `/admin/media/${id}/content`,
+
+    USERS: "/admin/users",
+    USERS_NEW: "/admin/users/new",
+    USERS_EDIT: (id: string) => `/admin/users/${id}`,
   },
 };

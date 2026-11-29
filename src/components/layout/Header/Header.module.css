@@ -3,6 +3,8 @@
   top: 0;
   z-index: 110;
 
+  height: 90px;
+
   margin-bottom: 2rem;
 
   background-color: var(--bg-base);
@@ -15,6 +17,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  height: 100%;
 
   margin-bottom: 6px;
   padding: 12px;

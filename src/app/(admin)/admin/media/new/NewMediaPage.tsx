@@ -6,7 +6,7 @@ import { PAGES } from "@/config/pages.config";
 import { createMedia } from "@/services/media.service";
 import { MediaDetail } from "@/types/MediaDetail";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import MediaForm from "@/components/ui/AdminComponents/Forms/MediaForm/MediaForm";
+import MediaForm from "@/components/ui/admin-components/Forms/MediaForm/MediaForm";
 import styles from "../../AdminPage.module.css";
 
 function NewMediaPage() {

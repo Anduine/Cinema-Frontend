@@ -11,6 +11,7 @@ body {
 }
 
 body {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -25,6 +26,30 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-color: var(--accent-primary, currentColor);
+  opacity: var(--pattern-opacity, 0.6);
+
+  -webkit-mask-image: var(--bg-pattern);
+  mask-image: var(--bg-pattern);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: var(--bg-pattern-size);
+  mask-size: var(--bg-pattern-size);
+  -webkit-mask-position: top left;
+  mask-position: top left;
+
+  transition:
+    background-color 0.25s ease,
+    opacity 0.25s ease;
 }
 
 * {

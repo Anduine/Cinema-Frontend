@@ -1,9 +1,10 @@
+/* Dark theme */
 :root {
   --font-text: "Onest", sans-serif;
 
   --bg-base: #0a0a0c; /* Самый темный, фон приложения */
-  --bg-surface: #1f1f25; /* Фон карточек, дропдаунов, хедера */
-  --bg-card: #1c1c1c;
+  --bg-surface: #1f1f25; /* Фон дропдаунов, хедера */
+  --bg-card: #1c1c1c; /* Фон карточек */
   --bg-hover: #31313a; /* Фон при наведении на элементы */
   --bg-disabled: #414142; /* Фон неактивных элементов */
 
@@ -11,20 +12,27 @@
   --color-text-secondary: #a1a1aa; /* Описания, неактивные пункты меню */
   --color-text-muted: #71717a; /* Плейсхолдеры, мелкий шрифт */
 
-  --accent-primary: #eb8a45; /* Классический красный для кнопок/ссылок */
-  --accent-hover: #c77133; /* Красный при наведении */
+  --accent-primary: #eb8a45; /* buttons, links */
+  --accent-hover: #c77133;
 
   --color-border: #27272a; /* Едва заметные линии */
 
-  --color-success: #10b981; /* Зеленый для успешных действий */
-  --color-error: #ef4444; /* Красный для ошибок */
-  --color-info: #3b82f6; /* Синий для информации */
+  --color-success: #10b981;
+  --color-error-text: #ef4444;
+  --error-bg: #d10a1427;
+  --error-border: #e503167e;
+  --color-info: #3b82f6;
 
   --player-controls-color: #e0dcdc;
 
   --shadow-dropdown: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+
+  --bg-pattern: url("/images/bg-pattern.svg");
+  --bg-pattern-size: 240px 240px;
+  --pattern-opacity: 0.49;
 }
 
+/* Light theme */
 @media (prefers-color-scheme: light) {
   :root {
     --bg-base: #c4b4a4;

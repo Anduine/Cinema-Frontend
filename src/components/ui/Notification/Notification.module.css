@@ -39,7 +39,7 @@
 }
 
 .error {
-  border-left-color: var(--color-error);
+  border-left-color: var(--color-error-text);
 }
 
 .info {

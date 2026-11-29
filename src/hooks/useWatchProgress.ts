@@ -12,7 +12,7 @@ interface UseWatchProgressProps {
   saveIntervalMs?: number;
 }
 
-export function useWatchProgress({
+export const useWatchProgress = ({
   videoRef,
   isVideoReady,
   mediaId,
@@ -20,7 +20,7 @@ export function useWatchProgress({
   episodeId,
   translationId,
   saveIntervalMs = 10000,
-}: UseWatchProgressProps) {
+}: UseWatchProgressProps) => {
   const { setCurrentTime } = usePlayerStore();
   const lastSavedTime = useRef<number>(0);
 
@@ -89,4 +89,4 @@ export function useWatchProgress({
       }
     };
   }, [mediaId, seasonId, episodeId, translationId, videoRef, saveIntervalMs]);
-}
+};

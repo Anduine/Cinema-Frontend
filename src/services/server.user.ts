@@ -8,7 +8,7 @@ export async function getMyProfileServer(): Promise<UserProfileResponse | null> 
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
-    const res = await fetch(`${apiUrl}/v1/interaction/profile/`, {
+    const res = await fetch(`${apiUrl}/v1/interaction/my-profile/`, {
       method: "GET",
       headers: {
         Cookie: cookieHeader,

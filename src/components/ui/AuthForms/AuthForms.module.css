@@ -24,15 +24,52 @@
   text-align: center;
 }
 
+.subtitle {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.subtitle strong {
+  color: var(--color-text-primary);
+}
+
 .error {
-  background-color: rgba(229, 9, 20, 0.1);
-  color: #e50914;
   padding: 10px;
-  border-radius: 6px;
   margin-bottom: 20px;
+
+  border-radius: 6px;
+  border: 1px solid var(--error-border);
+
+  color: var(--color-error-text);
+  background-color: var(--error-bg);
   font-size: 0.9rem;
   text-align: center;
-  border: 1px solid rgba(229, 9, 20, 0.3);
+}
+
+.stepper {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.stepBar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--bg-disabled);
+  transition: background-color 0.25s ease;
+}
+
+.stepBarActive {
+  background-color: var(--accent-primary);
+}
+
+.stepBarCompleted {
+  background-color: var(--color-success);
 }
 
 .inputGroup {
@@ -48,18 +85,37 @@
 }
 
 .inputGroup input {
+  width: 100%;
+  box-sizing: border-box;
+
   padding: 12px;
   border-radius: 6px;
   border: 1px solid var(--color-border);
 
   color: var(--color-text-primary);
+  background-color: var(--bg-card);
   font-size: 1rem;
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .inputGroup input:focus {
   outline: none;
   border-color: var(--accent-primary);
+}
+
+.optional {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.codeInput {
+  text-align: center;
+  font-size: 1.5rem !important;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  padding-left: calc(12px + 0.45em) !important;
 }
 
 .submitBtn {
@@ -86,6 +142,33 @@
 .submitBtn:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.actionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.textBtn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.textBtn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.textBtn:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
 }
 
 .footerText {

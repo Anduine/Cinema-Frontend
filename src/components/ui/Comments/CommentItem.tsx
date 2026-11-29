@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Comment } from "@/types";
-import ImageWithFallback from "../ImageWithFallback/ImageWithFallback";
 import { getAvatarURL } from "@/config/avatar.config";
 import styles from "./Comments.module.css";
 

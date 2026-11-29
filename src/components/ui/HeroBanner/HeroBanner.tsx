@@ -14,7 +14,14 @@ async function HeroBanner({ mediaId }: Props) {
   return (
     <div className={styles.hero}>
       <div className={styles.background}>
-        <ImageWithFallback src={media.posterURL} alt={media.title} fill preload className={styles.image} />
+        <ImageWithFallback
+          src={media.posterURL}
+          alt={media.title}
+          fill
+          preload
+          className={styles.image}
+          fallbackText="Немає постеру"
+        />
         <div className={styles.overlay}></div>
       </div>
 

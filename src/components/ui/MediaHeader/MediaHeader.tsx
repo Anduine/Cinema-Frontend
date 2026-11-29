@@ -19,6 +19,7 @@ function MediaHeader({ media }: Props) {
           sizes="(max-width: 768px) 100vw, 300px"
           className={styles.poster}
           preload
+          fallbackText="Немає постеру"
         />
       </div>
 

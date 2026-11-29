@@ -22,6 +22,7 @@ function MediaCard({ item, imageClassName, imageSizes }: Props) {
             sizes={"(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"}
             className={imageClassName || styles.image}
             loading="eager"
+            fallbackText="Немає постеру"
           />
           {item.rating && <div className={styles.rating}>{item.rating.toFixed(1)}</div>}
         </div>

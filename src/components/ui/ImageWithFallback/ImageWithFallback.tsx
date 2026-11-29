@@ -5,11 +5,20 @@ import Image, { ImageProps } from "next/image";
 import styles from "./ImageWithFallback.module.css";
 
 interface ImageWithFallbackProps extends ImageProps {
+  fallbackText?: string;
   fallbackClassName?: string;
   nextImage?: boolean;
 }
 
-function ImageWithFallback({ src, alt, className, fallbackClassName, nextImage = true, ...props }: ImageWithFallbackProps) {
+function ImageWithFallback({
+  src,
+  alt,
+  className,
+  fallbackText,
+  fallbackClassName,
+  nextImage = true,
+  ...props
+}: ImageWithFallbackProps) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError || !src) {
@@ -32,7 +41,7 @@ function ImageWithFallback({ src, alt, className, fallbackClassName, nextImage =
           <path d="M19 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1.5" />
           <path d="M21 15V7a2 2 0 0 0-2-2h-8.5" />
         </svg>
-        <span className={styles.fallbackText}>Немає постеру</span>
+        {fallbackText && <span className={styles.fallbackText}>{fallbackText}</span>}
       </div>
     );
   }

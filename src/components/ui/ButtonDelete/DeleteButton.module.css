@@ -7,11 +7,11 @@
   height: 36px;
   padding: 0 16px;
 
-  border: solid 2px var(--color-error);
+  border: solid 2px var(--color-error-text);
   border-radius: 1rem;
 
   background-color: var(--bg-surface);
-  color: var(--color-error);
+  color: var(--color-error-text);
 
   font-weight: 600;
   font-size: 1rem;

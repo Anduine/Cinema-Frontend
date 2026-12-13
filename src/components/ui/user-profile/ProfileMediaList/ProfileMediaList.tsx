@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { listFetchers, ListType } from "@/services/lists.service";
-import MediaGrid from "../MediaGrid/MediaGrid";
+import MediaGrid from "../../MediaGrid/MediaGrid";
 import styles from "./ProfileMediaList.module.css";
-import CircleTimer from "../CircleTimer/CircleTimer";
+import CircleTimer from "../../CircleTimer/CircleTimer";
 
 interface Props {
   listType: ListType;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getAvatarURL } from "@/config/avatar.config";
 import { UserProfile } from "@/types";
-import ProfileLists from "../ProfileLists/ProfileLists";
+import ProfileLists from "../../ProfileLists/ProfileLists";
 import styles from "./ProfileView.module.css";
 
 interface Props {
@@ -17,7 +17,7 @@ function ProfileView({ profile, isPersonal }: Props) {
           {profile.avatarURL ? (
             <img src={getAvatarURL(profile.avatarURL)} alt="Мій аватар" className={styles.avatar} />
           ) : (
-            <div className={styles.avatarPlaceholder}>{profile.username}</div>
+            <div className={styles.avatarPlaceholder}>{profile.username[0]}</div>
           )}
         </div>
 
@@ -39,9 +39,11 @@ function ProfileView({ profile, isPersonal }: Props) {
 
           {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
 
-          <Link href="/profile/settings" className={styles.editBtn}>
-            Редагувати профіль
-          </Link>
+          {isPersonal && (
+            <Link href="/profile/settings" className={styles.editBtn}>
+              Редагувати профіль
+            </Link>
+          )}
         </div>
       </header>
 

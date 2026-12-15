@@ -63,12 +63,16 @@ function withCookies(response: NextResponse, setCookies: string[]) {
 async function requestRefresh(request: NextRequest, refreshToken: string): Promise<Response | null> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
+  // Без цього бекенд записав би в сесію IP сервера Next.js, а не користувача
+  const forwardedFor = request.headers.get("x-forwarded-for");
+
   try {
     return await fetch(`${apiUrl}/v1/auth/refresh`, {
       method: "POST",
       headers: {
         Cookie: `${REFRESH_COOKIE}=${refreshToken}`,
         "User-Agent": request.headers.get("user-agent") ?? "",
+        ...(forwardedFor && { "X-Forwarded-For": forwardedFor }),
       },
       cache: "no-store",
       signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS),

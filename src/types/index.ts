@@ -13,3 +13,4 @@ export * from "./Comment";
 export * from "./User";
 export * from "./Preferences";
 export * from "./TwoFactorConfig";
+export * from "./Session";

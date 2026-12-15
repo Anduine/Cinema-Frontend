@@ -12,7 +12,7 @@ function Notification({ notification, onClose }: Props) {
   const typeClass = styles[notification.type];
 
   return (
-    <div className={`${styles.notify} ${typeClass}`}>
+    <div role={notification.type === "error" ? "alert" : "status"} className={`${styles.notify} ${typeClass}`}>
       <div className={styles.content}>
         <span className={styles.message}>{notification.message}</span>
       </div>

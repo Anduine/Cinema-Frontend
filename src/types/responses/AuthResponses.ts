@@ -1,3 +1,4 @@
+import { Session } from "@/types/Session";
 import { TwoFactorConfig } from "@/types/TwoFactorConfig";
 import { User } from "@/types/User";
 
@@ -36,6 +37,11 @@ export interface VerifyTwoFactorSetupInput {
 export interface TwoFactorConfigResponse {
   message: string;
   data: TwoFactorConfig;
+}
+
+export interface SessionsResponse {
+  message: string;
+  data: Session[];
 }
 
 // При увімкненні 2FA бекенд надсилає код на пошту і замість data повертає requiresVerification

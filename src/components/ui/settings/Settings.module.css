@@ -263,14 +263,43 @@
 
 /* Підтвердження увімкнення 2FA */
 .codeForm {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--color-border);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
 }
 
 .codeActions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* Активні сесії */
+.sessionList {
+  list-style: none;
+  margin: 0 0 24px 0;
+  padding: 0;
+}
+
+.sessionList .settingInfo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sessionsEmpty {
+  margin: 0 0 24px 0;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.currentBadge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 /* Кнопки */
@@ -342,15 +371,6 @@
   border: 1px solid var(--error-border);
   background-color: var(--error-bg);
   color: var(--color-error-text);
-  font-size: 0.9rem;
-}
-
-.alertSuccess {
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--color-success);
-  background-color: rgba(16, 185, 129, 0.12);
-  color: var(--color-success);
   font-size: 0.9rem;
 }
 

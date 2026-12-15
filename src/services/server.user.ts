@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { PreferencesResponse, UserProfileResponse } from "@/types/responses";
-import { TwoFactorConfigResponse } from "@/types/responses/AuthResponses";
+import { SessionsResponse, TwoFactorConfigResponse } from "@/types/responses/AuthResponses";
 
 export interface ServerResult<T> {
   status: "ok" | "unauthorized" | "notFound" | "error";
@@ -54,4 +54,8 @@ export async function getPreferencesServer(): Promise<ServerResult<PreferencesRe
 
 export async function getTwoFactorConfigServer(): Promise<ServerResult<TwoFactorConfigResponse>> {
   return fetchWithCookies("/v1/auth/2fa/config", "Помилка серверного запиту налаштувань 2FA:");
+}
+
+export async function getSessionsServer(): Promise<ServerResult<SessionsResponse>> {
+  return fetchWithCookies("/v1/auth/sessions", "Помилка серверного запиту сесій:");
 }

@@ -131,6 +131,16 @@ export async function verifyTwoFactorSetup(input: VerifyTwoFactorSetupInput): Pr
   }
 }
 
+export async function revokeSession(sessionId: string): Promise<ServiceResult> {
+  try {
+    await api.delete(`/v1/auth/sessions/${sessionId}`);
+    return { ok: true };
+  } catch (err) {
+    console.error("Помилка при завершенні сесії:", err);
+    return { ok: false, error: extractApiError(err, "Не вдалося завершити сесію") };
+  }
+}
+
 export async function revokeAllSessions(): Promise<ServiceResult> {
   try {
     await api.post("/v1/auth/sessions/revoke-all", {});

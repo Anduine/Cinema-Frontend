@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Episode, Translation } from "@/types";
-import { getAllTranslations } from "@/services/translations.service";
+import { getAllTranslations } from "@/services/admin/translations.service";
 import StreamsList from "../StreamsList/StreamsList";
 import EditButton from "@/components/ui/ButtonEdit/EditButton";
 import DeleteButton from "@/components/ui/ButtonDelete/DeleteButton";

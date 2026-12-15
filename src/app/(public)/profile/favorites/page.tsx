@@ -1,4 +1,4 @@
-import ProfileMediaList from "@/components/ui/ProfileMediaList/ProfileMediaList";
+import ProfileMediaList from "@/components/ui/user-profile/ProfileMediaList/ProfileMediaList";
 
 export function generateMetadata() {
   return {

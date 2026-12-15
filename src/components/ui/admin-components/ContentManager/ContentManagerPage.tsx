@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import { deleteSeason } from "@/services/seasons.service";
+import { deleteSeason } from "@/services/admin/seasons.service";
 import { MediaDetail } from "@/types";
 import SeasonTabs from "./SeasonTabs/SeasonTabs";
 import EpisodesTable from "./EpisodesTable/EpisodesTable";

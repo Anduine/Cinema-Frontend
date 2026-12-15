@@ -1,26 +1,26 @@
 import { getUserProfile } from "@/services/profile.service";
-import ProfileView from "@/components/ui/ProfileView/ProfileView";
+import ProfileView from "@/components/ui/user-profile/ProfileView/ProfileView";
 
 interface Props {
-  params: {
+  params: Promise<{
     username: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({ params }: Props) {
-  if (!params.username) {
+  if (!(await params).username) {
     return {
       title: "Невідомий профіль",
     };
   }
 
   return {
-    title: `Профіль ${params.username}`,
+    title: `Профіль ${(await params).username}`,
   };
 }
 
 async function PublicProfile({ params }: Props) {
-  const profileResp = await getUserProfile(params.username);
+  const profileResp = await getUserProfile((await params).username);
 
   if (!profileResp) {
     return <div className="information-block">Не вдалося завантажити профіль</div>;

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { PAGES } from "@/config/pages.config";
-import { getUsersList, deleteUser } from "@/services/users.service";
+import { getUsersList, deleteUser } from "@/services/admin/users.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import { UserProfile } from "@/types";
 import UsersTable from "@/components/ui/admin-components/Tables/UsersTable/UsersTable";
@@ -50,12 +50,12 @@ export default function UsersPage() {
       const success = await deleteUser(id);
       if (success) {
         setUsers((prev) => prev.filter((user) => user.id !== id));
-        showNotify(`Користувача "@${username}" успішно видалено.`, "success");
+        showNotify(`Користувача "${username}" успішно видалено.`, "success");
       } else {
-        showNotify(`Помилка при видаленні користувача "@${username}".`, "error");
+        showNotify(`Помилка при видаленні користувача "${username}".`, "error");
       }
     } catch (error) {
-      showNotify("Помилка сервера під час видалення.", "error");
+      showNotify("Помилка на сервері під час видалення.", "error");
     }
   };
 

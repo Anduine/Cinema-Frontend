@@ -1,17 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { UserFormData } from "@/types";
 import styles from "../Form.module.css";
-
-export interface UserFormData {
-  username: string;
-  email: string;
-  role: string;
-  password?: string;
-  firstname: string;
-  lastname: string;
-  bio: string;
-}
 
 interface Props {
   initialData?: Partial<UserFormData> | null;
@@ -33,6 +24,7 @@ function UserForm({ initialData, onSubmit, isLoading, isEditMode = false }: Prop
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     await onSubmit({
+      id: initialData.id,
       username,
       email,
       role,

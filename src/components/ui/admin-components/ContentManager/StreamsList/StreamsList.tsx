@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Stream, Translation } from "@/types";
-import { deleteStream } from "@/services/streams.service";
+import { deleteStream } from "@/services/admin/streams.service";
 import EditButton from "@/components/ui/ButtonEdit/EditButton";
 import ModalWindow from "@/components/ui/ModalWindow/ModalWindow";
 import VideoUploadForm from "../../Forms/VideoUploadForm/VideoUploadForm";

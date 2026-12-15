@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import { createSeason, updateSeason } from "@/services/seasons.service";
+import { createSeason, updateSeason } from "@/services/admin/seasons.service";
 import { Season } from "@/types";
 import styles from "../Form.module.css";
 import NumericInput from "@/components/ui/NumericInput/NumericInput";

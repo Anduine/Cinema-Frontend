@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import { PAGES } from "@/config/pages.config";
-import { createTranslation } from "@/services/translations.service";
+import { createTranslation } from "@/services/admin/translations.service";
 import { TranslationForm } from "@/components/ui/admin-components/Forms/TranslationForm/TranslationForm";
 import styles from "../../AdminPage.module.css";
 import { Translation } from "@/types";

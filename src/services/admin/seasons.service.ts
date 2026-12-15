@@ -1,4 +1,4 @@
-import api from "./api";
+import api from "../api";
 import { Season } from "@/types";
 
 export async function createSeason(mediaId: string, data: Partial<Season>): Promise<boolean> {

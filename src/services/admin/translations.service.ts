@@ -1,4 +1,4 @@
-import api from "./api";
+import api from "../api";
 import { Translation } from "@/types";
 import { TranslationResponse, TranslationsResponse } from "@/types/responses";
 

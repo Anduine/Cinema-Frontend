@@ -1,5 +1,5 @@
 import { UserListResponse } from "@/types/responses";
-import api from "./api";
+import api from "../api";
 import { UserProfile } from "@/types";
 
 export async function getUsersList(page = 1, limit = 20): Promise<UserListResponse | null> {

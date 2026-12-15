@@ -1,7 +1,7 @@
 import { MediaDetail } from "@/types/MediaDetail";
 import MediaHeader from "../MediaHeader/MediaHeader";
 import MediaGrid from "../MediaGrid/MediaGrid";
-import VideoPlayer from "../VideoPlayer/VideoPlayer";
+import VideoPlayer from "../video-player/VideoPlayer";
 import CommentsSection from "../Comments/CommentsSection";
 import styles from "./MediaPage.module.css";
 

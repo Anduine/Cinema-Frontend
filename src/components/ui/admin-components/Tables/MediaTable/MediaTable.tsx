@@ -37,7 +37,6 @@ function MediaTable({ mediaItems, handleDelete }: Props) {
                   alt={item.title}
                   width={100}
                   height={150}
-                  nextImage={false}
                   className={styles.miniPoster}
                   fallbackText="Немає постеру"
                 />

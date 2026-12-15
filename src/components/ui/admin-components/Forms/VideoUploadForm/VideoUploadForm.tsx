@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Translation } from "@/types";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import { getUploadURL, uploadComplete, uploadVideoToStorage } from "@/services/video.service";
+import { getUploadURL, uploadComplete, uploadVideoToStorage } from "@/services/admin/video.service";
 import { TranslationAutocomplete } from "@/components/ui/TranslationAutocomplete/TranslationAutocomplete";
 import styles from "../Form.module.css";
 import videoStyles from "./VideoUploadForm.module.css";

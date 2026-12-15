@@ -6,7 +6,11 @@ export async function generateMetadata() {
   };
 }
 
-function AdminEditUserPage() {
-  return <EditUserPage params={null} />;
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+function AdminEditUserPage({ params }: Props) {
+  return <EditUserPage params={params} />;
 }
 export default AdminEditUserPage;

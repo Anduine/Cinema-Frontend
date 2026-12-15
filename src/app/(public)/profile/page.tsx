@@ -1,5 +1,5 @@
 import { getMyProfileServer } from "@/services/server.user";
-import ProfileView from "@/components/ui/ProfileView/ProfileView";
+import ProfileView from "@/components/ui/user-profile/ProfileView/ProfileView";
 
 export async function generateMetadata() {
   return {

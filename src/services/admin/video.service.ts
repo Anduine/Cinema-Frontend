@@ -1,5 +1,5 @@
 import axios from "axios";
-import api from "./api";
+import api from "../api";
 import { UploadVideoURLResponse } from "@/types/responses";
 
 export async function getUploadURL(meta: any): Promise<UploadVideoURLResponse> | null {

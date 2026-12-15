@@ -15,7 +15,6 @@ function ProfileView({ profile, isPersonal }: Props) {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.avatarContainer}>
-          {/* unoptimized: оптимізатор Next.js блокує локальні адреси (MinIO на localhost) */}
           <ImageWithFallback
             src={profile.avatarURL ? getAvatarURL(profile.avatarURL) : ""}
             alt={`Аватар ${profile.username}`}

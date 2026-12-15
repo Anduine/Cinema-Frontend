@@ -4,13 +4,14 @@ import { useCallback, useState } from "react";
 import Image, { ImageProps } from "next/image";
 import styles from "./ImageWithFallback.module.css";
 
-interface ImageWithFallbackProps extends Omit<ImageProps, "onError"> {
+interface ImageWithFallbackProps extends Omit<ImageProps, "onError" | "alt"> {
   fallbackText?: string;
   fallbackClassName?: string;
+  alt?: string;
   onError?: (event: React.SyntheticEvent<HTMLImageElement, Event>) => void;
 }
 
-function ImageWithFallback({ src, alt, className, fallbackText, fallbackClassName, onError, ...props }: ImageWithFallbackProps) {
+function ImageWithFallback({ src, className, fallbackText, fallbackClassName, onError, ...props }: ImageWithFallbackProps) {
   // Запам'ятовуємо саме src, що не завантажився: нове зображення отримає нову спробу
   const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
 
@@ -24,11 +25,7 @@ function ImageWithFallback({ src, alt, className, fallbackText, fallbackClassNam
 
   if (!src || failedSrc === src) {
     return (
-      <div
-        className={`${styles.fallbackContainer} ${fallbackClassName || ""}`}
-        role="img"
-        aria-label={fallbackText || alt || undefined}
-      >
+      <div className={`${styles.fallbackContainer} ${fallbackClassName || ""}`} role="img" aria-label={fallbackText || undefined}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="48"
@@ -52,7 +49,7 @@ function ImageWithFallback({ src, alt, className, fallbackText, fallbackClassNam
     );
   }
 
-  return <Image src={src} alt={alt} className={className} onError={handleError} {...props} />;
+  return <Image src={src} alt={"image"} className={className} onError={handleError} {...props} />;
 }
 
 export default ImageWithFallback;

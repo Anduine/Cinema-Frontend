@@ -101,12 +101,11 @@ export function PreferencesTab({ initialPreferences, isSaving, onSavePreferences
             <span className={styles.slider} />
           </label>
         </div>
-
-        <div style={{ marginTop: 24 }}>
-          <button type="submit" className={styles.primaryBtn} disabled={isSaving}>
-            {isSaving ? "Збереження..." : "Зберегти налаштування"}
-          </button>
-        </div>
+      </div>
+      <div>
+        <button type="submit" className={styles.primaryBtn} disabled={isSaving}>
+          {isSaving ? "Збереження..." : "Зберегти налаштування"}
+        </button>
       </div>
     </form>
   );

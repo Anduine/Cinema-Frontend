@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { getAvatarURL } from "@/config/avatar.config";
-import { AvatarDropzone } from "../../AvatarDropzone/AvatarDropzone";
+import { AvatarDropzone } from "@/components/ui/user-profile/AvatarDropzone/AvatarDropzone";
 import styles from "../Settings.module.css";
 
 export interface GeneralProfilePayload {
@@ -68,7 +68,7 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
     });
   };
 
-  const displayAvatar = localPreview || (initialData.avatarURL ? getAvatarURL(initialData.avatarURL) : "");
+  const displayAvatar = localPreview || getAvatarURL(initialData.avatarURL);
 
   return (
     <div className={styles.card}>
@@ -113,7 +113,9 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
               </button>
             )}
           </div>
-          <p className={styles.hint}>Перетягніть фото на аватар або натисніть на нього. JPG, PNG або WebP. Максимальний розмір — 5 МБ.</p>
+          <p className={styles.hint}>
+            Перетягніть фото на аватар або натисніть на нього. JPG, PNG або WebP. Максимальний розмір — 5 МБ.
+          </p>
         </div>
       </div>
 
@@ -141,12 +143,24 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
         <div className={styles.row}>
           <div className={styles.inputGroup}>
             <label htmlFor="settings-firstname">Ім&apos;я</label>
-            <input id="settings-firstname" type="text" value={firstname} onChange={(e) => setFirstname(e.target.value)} maxLength={100} />
+            <input
+              id="settings-firstname"
+              type="text"
+              value={firstname}
+              onChange={(e) => setFirstname(e.target.value)}
+              maxLength={100}
+            />
           </div>
 
           <div className={styles.inputGroup}>
             <label htmlFor="settings-lastname">Прізвище</label>
-            <input id="settings-lastname" type="text" value={lastname} onChange={(e) => setLastname(e.target.value)} maxLength={100} />
+            <input
+              id="settings-lastname"
+              type="text"
+              value={lastname}
+              onChange={(e) => setLastname(e.target.value)}
+              maxLength={100}
+            />
           </div>
         </div>
 

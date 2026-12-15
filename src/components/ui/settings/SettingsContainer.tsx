@@ -37,7 +37,6 @@ export function SettingsContainer({ profile, twoFactor, preferences }: Props) {
     setActiveTab(tab);
   };
 
-  // Единая обёртка для всех действий: управляет isSaving и статус-баннером
   const executeAction = async <T,>(
     action: () => Promise<ServiceResult<T>>,
     successMessage: string,

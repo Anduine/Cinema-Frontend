@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import styles from "./AvatarDropzone.module.css";
+import ImageWithFallback from "@/components/ui/ImageWithFallback/ImageWithFallback";
 
 const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
 const ALLOWED_AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -28,7 +29,7 @@ export function AvatarDropzone({ src, username, disabled = false, inputRef, onFi
       return;
     }
     if (file.size > MAX_AVATAR_SIZE) {
-      onError("Файл занадто великий. Максимум — 5 МБ");
+      onError("Файл занадто великий. Максимум - 5 МБ");
       return;
     }
 
@@ -73,11 +74,7 @@ export function AvatarDropzone({ src, username, disabled = false, inputRef, onFi
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        {src ? (
-          <img src={src} alt="Аватар" className={styles.image} draggable={false} />
-        ) : (
-          <span className={styles.placeholder}>{(username[0] || "U").toUpperCase()}</span>
-        )}
+        <ImageWithFallback src={src} fill />
         <span className={styles.overlay}>{isDragging ? "Відпустіть" : "Змінити"}</span>
       </button>
       <input ref={fileInputRef} type="file" accept={ALLOWED_AVATAR_TYPES.join(",")} onChange={handleFileChange} hidden />

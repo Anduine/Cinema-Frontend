@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getLoginURL } from "@/config/auth.config";
 import { PAGES } from "@/config/pages.config";
 import { getMyProfileServer, getPreferencesServer, getTwoFactorConfigServer } from "@/services/server.user";
-import { SettingsContainer } from "@/components/ui/user-profile/settings/SettingsContainer";
+import { SettingsContainer } from "@/components/ui/settings/SettingsContainer";
 import ProfileLoadError from "@/components/ui/user-profile/ProfileLoadError/ProfileLoadError";
 
 export const metadata = {

@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-const api = axios.create({
+export const api = axios.create({
   baseURL: API_URL,
   timeout: 5000,
   withCredentials: true,
@@ -44,5 +44,20 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export interface ServiceResult<T = void> {
+  ok: boolean;
+  data?: T;
+  error?: string;
+}
+
+// helper
+export function extractApiError(err: unknown, fallback: string): string {
+  if (typeof err === "object" && err !== null && "response" in err) {
+    const response = (err as { response?: { data?: { message?: string; error?: string } } }).response;
+    return response?.data?.message || response?.data?.error || fallback;
+  }
+  return fallback;
+}
 
 export default api;

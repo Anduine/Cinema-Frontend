@@ -1,3 +1,4 @@
+import { TwoFactorConfig } from "@/types/TwoFactorConfig";
 import { User } from "@/types/User";
 
 export interface SendVerificationCodeResponse {
@@ -23,14 +24,6 @@ export interface LoginResult {
   ttlSeconds?: number;
 }
 
-export interface TwoFactorConfig {
-  userId: string;
-  isEnabled: boolean;
-  method: string;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
 export interface UpdateTwoFactorConfigInput {
   isEnabled: boolean;
   method: string;
@@ -43,4 +36,11 @@ export interface VerifyTwoFactorSetupInput {
 export interface TwoFactorConfigResponse {
   message: string;
   data: TwoFactorConfig;
+}
+
+// При увімкненні 2FA бекенд надсилає код на пошту і замість data повертає requiresVerification
+export interface UpdateTwoFactorConfigResponse {
+  message: string;
+  data?: TwoFactorConfig;
+  requiresVerification?: boolean;
 }

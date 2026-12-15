@@ -2,10 +2,11 @@
 
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getUserById, updateUser } from "@/services/users.service";
+import { getUserById, updateUser } from "@/services/admin/users.service";
 import { PAGES } from "@/config/pages.config";
 import { useNotifications } from "@/contexts/NotificationsContext";
-import UserForm, { UserFormData } from "@/components/ui/admin-components/Forms/UserForm/UserForm";
+import { UserFormData, UserProfile } from "@/types";
+import UserForm from "@/components/ui/admin-components/Forms/UserForm/UserForm";
 import styles from "../../AdminPage.module.css";
 
 interface Props {
@@ -18,7 +19,7 @@ function EditUserPage({ params }: Props) {
   const router = useRouter();
   const { showNotify } = useNotifications();
 
-  const [user, setUser] = useState<Partial<UserFormData> | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

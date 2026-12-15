@@ -40,7 +40,7 @@ function ProfileView({ profile, isPersonal }: Props) {
           {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
 
           {isPersonal && (
-            <Link href="/profile/settings" className={styles.editBtn}>
+            <Link href="/settings" className={styles.editBtn}>
               Редагувати профіль
             </Link>
           )}

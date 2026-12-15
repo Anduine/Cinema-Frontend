@@ -11,6 +11,8 @@ export const PAGES = {
   USER_PROFILE: (username: string) => `/users/${username}/profile`,
   USER_FAVORITES: (username: string) => `/users/${username}/profile/favorites`,
 
+  SETTINGS: "/settings",
+
   PROFILE: "/profile",
   HISTORY: "/profile/history",
   FAVORITES: "/profile/favorites",

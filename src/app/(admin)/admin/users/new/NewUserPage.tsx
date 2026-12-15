@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PAGES } from "@/config/pages.config";
-import { createUser } from "@/services/users.service";
+import { createUser } from "@/services/admin/users.service";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import UserForm, { UserFormData } from "@/components/ui/admin-components/Forms/UserForm/UserForm";
 import styles from "../../AdminPage.module.css";

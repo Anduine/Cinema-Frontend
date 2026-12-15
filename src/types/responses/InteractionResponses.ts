@@ -1,5 +1,6 @@
 import { User, UserProfile } from "../User";
 import { Comment } from "../Comment";
+import { UserPreferences } from "../Preferences";
 
 export interface UserResponse {
   message?: string;
@@ -9,6 +10,10 @@ export interface UserResponse {
 
 export interface UserProfileResponse {
   data: UserProfile;
+}
+
+export interface PreferencesResponse {
+  data: UserPreferences;
 }
 
 export interface CreateCommentResponse {

@@ -11,3 +11,5 @@ export * from "./Episode";
 export * from "./Actor";
 export * from "./Comment";
 export * from "./User";
+export * from "./Preferences";
+export * from "./TwoFactorConfig";

@@ -1,6 +1,5 @@
 export interface User {
   id: string; // uuid
-  login: string;
   username: string;
   email: string;
   role: string;
@@ -13,4 +12,15 @@ export interface UserProfile extends User {
   bio?: string;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface UserFormData {
+  id: string;
+  username: string;
+  email: string;
+  role: string;
+  password?: string;
+  firstname: string;
+  lastname: string;
+  bio: string;
 }

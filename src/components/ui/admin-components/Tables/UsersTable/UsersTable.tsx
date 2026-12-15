@@ -6,6 +6,7 @@ import { UserProfile } from "@/types";
 import ImageWithFallback from "@/components/ui/ImageWithFallback/ImageWithFallback";
 
 import stylesTable from "../Table.module.css";
+import { getAvatarURL } from "@/config/avatar.config";
 
 interface Props {
   users: UserProfile[];
@@ -35,11 +36,10 @@ function UsersTable({ users, handleDelete }: Props) {
             <tr key={user.id}>
               <td className={stylesTable.posterCell}>
                 <ImageWithFallback
-                  src={user.avatarURL || "/default-avatar.png"}
+                  src={getAvatarURL(user.avatarURL)}
                   alt={user.username}
                   width={50}
                   height={50}
-                  nextImage={false}
                   className={stylesTable.avatar}
                 />
               </td>

@@ -1,29 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Image, { ImageProps } from "next/image";
 import styles from "./ImageWithFallback.module.css";
 
-interface ImageWithFallbackProps extends ImageProps {
+interface ImageWithFallbackProps extends Omit<ImageProps, "onError"> {
   fallbackText?: string;
   fallbackClassName?: string;
-  nextImage?: boolean;
+  onError?: (event: React.SyntheticEvent<HTMLImageElement, Event>) => void;
 }
 
-function ImageWithFallback({
-  src,
-  alt,
-  className,
-  fallbackText,
-  fallbackClassName,
-  nextImage = true,
-  ...props
-}: ImageWithFallbackProps) {
+function ImageWithFallback({ src, alt, className, fallbackText, fallbackClassName, onError, ...props }: ImageWithFallbackProps) {
   const [hasError, setHasError] = useState(false);
+
+  const handleError = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement, Event>) => {
+      setHasError(true);
+      onError?.(event);
+    },
+    [onError],
+  );
 
   if (hasError || !src) {
     return (
-      <div className={`${styles.fallbackContainer} ${fallbackClassName || ""}`}>
+      <div
+        className={`${styles.fallbackContainer} ${fallbackClassName || ""}`}
+        role="img"
+        aria-label={fallbackText || alt || undefined}
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="48"
@@ -35,6 +39,7 @@ function ImageWithFallback({
           strokeLinecap="round"
           strokeLinejoin="round"
           className={styles.fallbackIcon}
+          aria-hidden="true"
         >
           <line x1="3" y1="3" x2="21" y2="21" />
           <path d="M10.5 10.5 13.5 13.5" />
@@ -46,12 +51,7 @@ function ImageWithFallback({
     );
   }
 
-  if (nextImage) {
-    return <Image src={src} alt={alt} className={className} onError={() => setHasError(true)} {...props} />;
-  }
-
-  return (
-    <img src={src.toString()} alt={alt} className={className} loading="eager" onError={() => setHasError(true)} {...props} />
-  );
+  return <Image src={src} alt={alt} className={className} onError={handleError} {...props} />;
 }
+
 export default ImageWithFallback;

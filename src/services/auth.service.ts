@@ -48,18 +48,6 @@ export async function getMe(): Promise<UserResponse | null> {
   }
 }
 
-export async function refreshTokens(): Promise<boolean> {
-  try {
-    await api.get("/v1/auth/refresh", {
-      withCredentials: true,
-    });
-    return true;
-  } catch (err) {
-    console.error("Помилка при оновлені токенів:", err);
-    return false;
-  }
-}
-
 export async function changePassword(currentPassword: string, newPassword: string): Promise<ServiceResult> {
   try {
     await api.post("/v1/auth/password-change", { currentPassword, newPassword });

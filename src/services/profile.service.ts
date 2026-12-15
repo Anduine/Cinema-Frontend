@@ -2,17 +2,6 @@ import api, { extractApiError, ServiceResult } from "./api";
 import { UpdateProfileInput } from "@/types/requests/UpdateProfileInput";
 import { UserProfileResponse } from "@/types/responses";
 
-export async function getProfile(username: string): Promise<UserProfileResponse | null> {
-  console.log("getProfile username:", username);
-  try {
-    const res = await api.get(`/v1/interaction/users/${username}/profile`);
-    return res.data;
-  } catch (err) {
-    console.error("Помилка при отриманні профілю:", err);
-    return null;
-  }
-}
-
 export async function getMyProfile(): Promise<UserProfileResponse | null> {
   try {
     const res = await api.get("/v1/interaction/my-profile");

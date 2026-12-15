@@ -11,7 +11,11 @@ import styles from "./AuthForms.module.css";
 
 type LoginStep = 1 | 2;
 
-export default function LoginForm() {
+interface Props {
+  nextPath: string;
+}
+
+export default function LoginForm({ nextPath }: Props) {
   const [step, setStep] = useState<LoginStep>(1);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,7 +51,7 @@ export default function LoginForm() {
     // Успішний вхід без 2FA — токени вже установлені в куки бекендом.
     if (res.user) {
       setUser(res.user);
-      router.push("/");
+      router.push(nextPath);
     }
   };
 
@@ -72,7 +76,7 @@ export default function LoginForm() {
     }
 
     setUser(res.user);
-    router.push("/");
+    router.push(nextPath);
   };
 
   const handleBack = () => {

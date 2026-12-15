@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { InternalAxiosRequestConfig } from "axios";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -11,37 +11,67 @@ export const api = axios.create({
   },
 });
 
+// 401 від цих запитів — не протермінований access токен, а відповідь по суті
+const NO_REFRESH_PATHS = ["/v1/auth/login", "/v1/auth/verify-2fa", "/v1/auth/register", "/v1/auth/refresh"];
+
+interface TimedRequestConfig extends InternalAxiosRequestConfig {
+  _sentAt?: number;
+}
+
+let onSessionExpired: (() => void) | null = null;
+
+// Викликається, коли бекенд підтвердив, що сесії більше немає
+export function setSessionExpiredHandler(handler: (() => void) | null) {
+  onSessionExpired = handler;
+}
+
+let refreshPromise: Promise<void> | null = null;
+let lastRefreshedAt = 0;
+
+// Усі запити, що одночасно отримали 401, чекають на один спільний refresh
+function refreshOnce(): Promise<void> {
+  refreshPromise ??= axios
+    .post("/v1/auth/refresh", {}, { baseURL: "/api", withCredentials: true, timeout: 5000 })
+    .then(() => {
+      lastRefreshedAt = Date.now();
+    })
+    .catch((err) => {
+      // Мережева помилка чи 5xx не означають, що сесія завершена
+      if (axios.isAxiosError(err) && err.response?.status === 401) onSessionExpired?.();
+      throw err;
+    })
+    .finally(() => {
+      refreshPromise = null;
+    });
+
+  return refreshPromise;
+}
+
+api.interceptors.request.use((config) => {
+  (config as TimedRequestConfig)._sentAt = Date.now();
+  return config;
+});
+
 api.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    // спроба повторити цей запит
-    if (error.response?.status === 401 && !originalRequest._isRetry) {
-      originalRequest._isRetry = true;
+    const canRefresh =
+      typeof window !== "undefined" && // на сервері токен оновлює proxy.ts
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._isRetry &&
+      !NO_REFRESH_PATHS.some((path) => originalRequest.url?.startsWith(path));
 
-      try {
-        console.log("Отримано 401. Робимо refresh токенів...");
-        await axios.post(
-          "/v1/auth/refresh",
-          {},
-          {
-            baseURL: "/api",
-            withCredentials: true,
-          },
-        );
+    if (!canRefresh) return Promise.reject(error);
 
-        console.log("Токени успішно оновлено. Повторюємо оригінальний запит.");
-        return api.request(originalRequest);
-      } catch (refreshError) {
-        console.log("Refresh токен також недійсний. Юзер розлогінений.");
-        return Promise.reject(refreshError);
-      }
-    }
+    originalRequest._isRetry = true;
 
-    return Promise.reject(error);
+    // Якщо токен оновили, поки запит був у дорозі, достатньо його повторити
+    if (originalRequest._sentAt > lastRefreshedAt) await refreshOnce();
+
+    return api.request(originalRequest);
   },
 );
 

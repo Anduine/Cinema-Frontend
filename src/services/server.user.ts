@@ -2,10 +2,14 @@ import { cookies } from "next/headers";
 import { PreferencesResponse, UserProfileResponse } from "@/types/responses";
 import { TwoFactorConfigResponse } from "@/types/responses/AuthResponses";
 
+export interface ServerResult<T> {
+  status: "ok" | "unauthorized" | "notFound" | "error";
+  data?: T; // лише для status: "ok"
+}
+
 // Серверні компоненти не мають cookie браузера
-async function fetchWithCookies<T>(path: string, errorText: string): Promise<T | null> {
+async function fetchWithCookies<T>(path: string, errorText: string): Promise<ServerResult<T>> {
   const cookieStore = await cookies();
-  const cookieHeader = cookieStore.toString();
 
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
@@ -13,31 +17,41 @@ async function fetchWithCookies<T>(path: string, errorText: string): Promise<T |
     const res = await fetch(`${apiUrl}${path}`, {
       method: "GET",
       headers: {
-        Cookie: cookieHeader,
+        Cookie: cookieStore.toString(),
       },
       cache: "no-store",
     });
 
+    if (res.status === 401) {
+      // proxy.ts прибирає недійсний refresh токен із запиту. Якщо він досі тут,
+      // сесія може бути живою, просто оновити її зараз не вдалося.
+      return { status: cookieStore.has("refresh_token") ? "error" : "unauthorized" };
+    }
+    if (res.status === 404) return { status: "notFound" };
     if (!res.ok) {
-      return null;
+      console.error(errorText, res.status);
+      return { status: "error" };
     }
 
-    const data: T = await res.json();
-    return data;
+    return { status: "ok", data: await res.json() };
   } catch (error) {
     console.error(errorText, error);
-    return null;
+    return { status: "error" };
   }
 }
 
-export async function getMyProfileServer(): Promise<UserProfileResponse | null> {
+export async function getMyProfileServer(): Promise<ServerResult<UserProfileResponse>> {
   return fetchWithCookies("/v1/interaction/my-profile/", "Помилка серверного запиту профілю:");
 }
 
-export async function getPreferencesServer(): Promise<PreferencesResponse | null> {
+export async function getProfileServer(username: string): Promise<ServerResult<UserProfileResponse>> {
+  return fetchWithCookies(`/v1/interaction/users/${username}/profile`, "Помилка серверного запиту профілю користувача:");
+}
+
+export async function getPreferencesServer(): Promise<ServerResult<PreferencesResponse>> {
   return fetchWithCookies("/v1/interaction/preferences/", "Помилка серверного запиту налаштувань:");
 }
 
-export async function getTwoFactorConfigServer(): Promise<TwoFactorConfigResponse | null> {
+export async function getTwoFactorConfigServer(): Promise<ServerResult<TwoFactorConfigResponse>> {
   return fetchWithCookies("/v1/auth/2fa/config", "Помилка серверного запиту налаштувань 2FA:");
 }

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getAvatarURL } from "@/config/avatar.config";
 import { UserProfile } from "@/types";
-import ProfileLists from "../../ProfileLists/ProfileLists";
+import ProfileLists from "../ProfileLists/ProfileLists";
 import styles from "./ProfileView.module.css";
+import ImageWithFallback from "@/components/ui/ImageWithFallback/ImageWithFallback";
 
 interface Props {
   profile: UserProfile;
@@ -14,11 +15,16 @@ function ProfileView({ profile, isPersonal }: Props) {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.avatarContainer}>
-          {profile.avatarURL ? (
-            <img src={getAvatarURL(profile.avatarURL)} alt="Мій аватар" className={styles.avatar} />
-          ) : (
-            <div className={styles.avatarPlaceholder}>{profile.username[0]}</div>
-          )}
+          {/* unoptimized: оптимізатор Next.js блокує локальні адреси (MinIO на localhost) */}
+          <ImageWithFallback
+            src={profile.avatarURL ? getAvatarURL(profile.avatarURL) : ""}
+            alt={`Аватар ${profile.username}`}
+            width={150}
+            height={150}
+            unoptimized
+            className={styles.avatar}
+            fallbackClassName={styles.avatarFallback}
+          />
         </div>
 
         <div className={styles.infoContainer}>
@@ -32,7 +38,7 @@ function ProfileView({ profile, isPersonal }: Props) {
             )}
             {(profile.firstname || profile.lastname) && (
               <p>
-                <strong>Ім'я:</strong> {profile.firstname} {profile.lastname}
+                <strong>Ім&apos;я:</strong> {profile.firstname} {profile.lastname}
               </p>
             )}
           </div>

@@ -2,10 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { getAvatarURL } from "@/config/avatar.config";
+import { AvatarDropzone } from "../../AvatarDropzone/AvatarDropzone";
 import styles from "../Settings.module.css";
-
-const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
-const ALLOWED_AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export interface GeneralProfilePayload {
   username: string;
@@ -29,6 +27,7 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
   const [lastname, setLastname] = useState(initialData.lastname || "");
   const [bio, setBio] = useState(initialData.bio || "");
   const [localPreview, setLocalPreview] = useState<string | null>(null);
+  const [pendingAvatar, setPendingAvatar] = useState<File | null>(null); // обрано, але ще не збережено
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -37,23 +36,21 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
     return () => URL.revokeObjectURL(localPreview);
   }, [localPreview]);
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = ""; // щоб той самий файл можна було обрати повторно
-    if (!file) return;
-
-    if (!ALLOWED_AVATAR_TYPES.includes(file.type)) {
-      onError("Підтримуються лише JPG, PNG або WebP");
-      return;
-    }
-    if (file.size > MAX_AVATAR_SIZE) {
-      onError("Файл занадто великий. Максимум — 5 МБ");
-      return;
-    }
-
+  const handleAvatarSelect = (file: File) => {
+    setPendingAvatar(file);
     setLocalPreview(URL.createObjectURL(file));
-    const ok = await onUploadAvatar(file);
-    if (!ok) setLocalPreview(null);
+  };
+
+  // При помилці вибір лишається, щоб можна було повторити спробу
+  const handleSaveAvatar = async () => {
+    if (!pendingAvatar) return;
+    const ok = await onUploadAvatar(pendingAvatar);
+    if (ok) setPendingAvatar(null);
+  };
+
+  const handleCancelAvatar = () => {
+    setPendingAvatar(null);
+    setLocalPreview(null);
   };
 
   const handleDeleteAvatarClick = async () => {
@@ -79,15 +76,17 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
       <p className={styles.cardDescription}>Ці дані відображатимуться у вашому профілі та біля коментарів</p>
 
       <div className={styles.avatarSection}>
-        {displayAvatar ? (
-          <img src={displayAvatar} alt="Аватар" className={styles.avatarPreview} />
-        ) : (
-          <div className={styles.avatarPlaceholder}>{(username[0] || "U").toUpperCase()}</div>
-        )}
+        <AvatarDropzone
+          src={displayAvatar}
+          username={username}
+          disabled={isSaving}
+          inputRef={fileInputRef}
+          onFileSelect={handleAvatarSelect}
+          onError={onError}
+        />
 
         <div className={styles.avatarActions}>
           <div className={styles.avatarButtons}>
-            <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFileChange} hidden />
             <button
               type="button"
               className={styles.secondaryBtn}
@@ -97,13 +96,24 @@ export function GeneralTab({ initialData, isSaving, onSaveProfile, onUploadAvata
               Змінити фото
             </button>
 
-            {(initialData.avatarURL || localPreview) && (
+            {pendingAvatar && (
+              <>
+                <button type="button" className={styles.primaryBtn} disabled={isSaving} onClick={handleSaveAvatar}>
+                  {isSaving ? "Збереження..." : "Зберегти фото"}
+                </button>
+                <button type="button" className={styles.secondaryBtn} disabled={isSaving} onClick={handleCancelAvatar}>
+                  Скасувати
+                </button>
+              </>
+            )}
+
+            {!pendingAvatar && (initialData.avatarURL || localPreview) && (
               <button type="button" className={styles.dangerBtn} disabled={isSaving} onClick={handleDeleteAvatarClick}>
                 Видалити
               </button>
             )}
           </div>
-          <p className={styles.hint}>JPG, PNG або WebP. Максимальний розмір — 5 МБ.</p>
+          <p className={styles.hint}>Перетягніть фото на аватар або натисніть на нього. JPG, PNG або WebP. Максимальний розмір — 5 МБ.</p>
         </div>
       </div>
 

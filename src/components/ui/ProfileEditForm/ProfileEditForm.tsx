@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { getAvatarURL } from "@/config/avatar.config";
 import { UserProfile } from "@/types/";
 import { updateProfile, uploadAvatar } from "@/services/profile.service";
+import { AvatarDropzone } from "../user-profile/AvatarDropzone/AvatarDropzone";
 import styles from "./ProfileEdit.module.css";
 
 interface Props {
@@ -13,7 +14,6 @@ interface Props {
 
 function ProfileEditForm({ initialProfile }: Props) {
   const router = useRouter();
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [firstname, setFirstname] = useState(initialProfile.firstname || "");
   const [lastname, setLastname] = useState(initialProfile.lastname || "");
@@ -35,17 +35,6 @@ function ProfileEditForm({ initialProfile }: Props) {
       URL.revokeObjectURL(objectUrl);
     };
   }, [selectedFile]);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        setMessage({ text: "Файл занадто великий! Максимум 5 МБ.", isError: true });
-        return;
-      }
-      setSelectedFile(file);
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,16 +71,14 @@ function ProfileEditForm({ initialProfile }: Props) {
       <h2 className={styles.title}>Налаштування профілю</h2>
 
       <div className={styles.avatarSection}>
-        <div className={styles.avatarWrapper} onClick={() => fileInputRef.current?.click()}>
-          {avatarPreview ? (
-            <img src={avatarPreview} alt="Preview" className={styles.avatar} />
-          ) : (
-            <div className={styles.avatarPlaceholder}>{initialProfile.username?.charAt(0).toUpperCase()}</div>
-          )}
-          <div className={styles.avatarOverlay}>Змінити</div>
-        </div>
-        <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className={styles.hiddenInput} />
-        <p className={styles.hint}>Натисніть на коло, щоб змінити фото (до 5 МБ)</p>
+        <AvatarDropzone
+          src={avatarPreview}
+          username={initialProfile.username}
+          disabled={isSubmitting}
+          onFileSelect={setSelectedFile}
+          onError={(text) => setMessage({ text, isError: true })}
+        />
+        <p className={styles.hint}>Натисніть на коло або перетягніть на нього фото (JPG, PNG або WebP, до 5 МБ)</p>
       </div>
 
       <div className={styles.inputGroup}>

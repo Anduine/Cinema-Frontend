@@ -11,17 +11,18 @@ interface ImageWithFallbackProps extends Omit<ImageProps, "onError"> {
 }
 
 function ImageWithFallback({ src, alt, className, fallbackText, fallbackClassName, onError, ...props }: ImageWithFallbackProps) {
-  const [hasError, setHasError] = useState(false);
+  // Запам'ятовуємо саме src, що не завантажився: нове зображення отримає нову спробу
+  const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
 
   const handleError = useCallback(
     (event: React.SyntheticEvent<HTMLImageElement, Event>) => {
-      setHasError(true);
+      setFailedSrc(src);
       onError?.(event);
     },
-    [onError],
+    [onError, src],
   );
 
-  if (hasError || !src) {
+  if (!src || failedSrc === src) {
     return (
       <div
         className={`${styles.fallbackContainer} ${fallbackClassName || ""}`}

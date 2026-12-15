@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { getFavorites, getWatchLater, getHistory } from "@/services/lists.service";
 import { PAGES } from "@/config/pages.config";
-import PreviewMediaList from "../PreviewMediaList/PreviewMediaList";
-import CircleTimer from "../CircleTimer/CircleTimer";
+import PreviewMediaList from "../../PreviewMediaList/PreviewMediaList";
+import CircleTimer from "../../CircleTimer/CircleTimer";
 import styles from "./ProfileLists.module.css";
 
 interface Props {
@@ -53,26 +53,17 @@ function ProfileLists({ isPersonal }: Props) {
     <div className={styles.lists}>
       <PreviewMediaList
         title="Улюблені"
-        linkHref={isPersonal ? "/profile/favorites" : "/favorites"}
+        linkHref={PAGES.FAVORITES}
         items={favorites}
         emptyMessage="Немає медіа в списку Улюблене"
       />
-      {!!isPersonal && (
-        <>
-          <PreviewMediaList
-            title="Дивитися потім"
-            linkHref={PAGES.WATCH_LATER}
-            items={watchLater}
-            emptyMessage="Немає медіа в списку Дивитися потім"
-          />
-          <PreviewMediaList
-            title="Історія"
-            linkHref={PAGES.HISTORY}
-            items={history}
-            emptyMessage="Немає медіа в списку Історія"
-          />
-        </>
-      )}
+      <PreviewMediaList
+        title="Дивитися потім"
+        linkHref={PAGES.WATCH_LATER}
+        items={watchLater}
+        emptyMessage="Немає медіа в списку Дивитися потім"
+      />
+      <PreviewMediaList title="Історія" linkHref={PAGES.HISTORY} items={history} emptyMessage="Немає медіа в списку Історія" />
     </div>
   );
 }

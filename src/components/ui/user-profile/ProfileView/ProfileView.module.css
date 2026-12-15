@@ -15,27 +15,19 @@
 }
 
 .avatarContainer {
+  width: 150px;
+  height: 150px;
   flex-shrink: 0;
 }
 
 .avatar,
-.avatarPlaceholder {
-  width: 150px;
-  height: 150px;
+.avatarFallback {
   border-radius: 50%;
-  object-fit: cover;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-.avatarPlaceholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background-color: var(--bg-surface);
-  color: var(--color-text-primary);
-  font-size: 4rem;
-  font-weight: bold;
+.avatar {
+  object-fit: cover;
 }
 
 .infoContainer {

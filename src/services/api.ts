@@ -12,7 +12,13 @@ export const api = axios.create({
 });
 
 // 401 від цих запитів — не протермінований access токен, а відповідь по суті
-const NO_REFRESH_PATHS = ["/v1/auth/login", "/v1/auth/verify-2fa", "/v1/auth/register", "/v1/auth/refresh"];
+const NO_REFRESH_PATHS = [
+  "/v1/auth/login",
+  "/v1/auth/verify-2fa",
+  "/v1/auth/2fa/resend",
+  "/v1/auth/register",
+  "/v1/auth/refresh",
+];
 
 interface TimedRequestConfig extends InternalAxiosRequestConfig {
   _sentAt?: number;

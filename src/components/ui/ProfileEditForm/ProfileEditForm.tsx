@@ -7,6 +7,7 @@ import { UserProfile } from "@/types/";
 import { updateProfile, uploadAvatar } from "@/services/profile.service";
 import { AvatarDropzone } from "../user-profile/AvatarDropzone/AvatarDropzone";
 import styles from "./ProfileEdit.module.css";
+import { PAGES } from "@/config/pages.config";
 
 interface Props {
   initialProfile: UserProfile;
@@ -58,7 +59,7 @@ function ProfileEditForm({ initialProfile }: Props) {
 
       router.refresh();
 
-      setTimeout(() => router.push("/profile"), 1500);
+      setTimeout(() => router.push(PAGES.MY_PROFILE), 1500);
     } catch (err: any) {
       setMessage({ text: err.message || "Сталася помилка", isError: true });
     } finally {
@@ -105,7 +106,7 @@ function ProfileEditForm({ initialProfile }: Props) {
       {message && <div className={message.isError ? styles.errorMessage : styles.successMessage}>{message.text}</div>}
 
       <div className={styles.actions}>
-        <button type="button" onClick={() => router.push("/profile")} className={styles.cancelBtn} disabled={isSubmitting}>
+        <button type="button" onClick={() => router.push(PAGES.MY_PROFILE)} className={styles.cancelBtn} disabled={isSubmitting}>
           Скасувати
         </button>
         <button type="submit" className={styles.saveBtn} disabled={isSubmitting}>

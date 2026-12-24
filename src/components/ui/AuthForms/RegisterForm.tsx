@@ -10,6 +10,7 @@ import { StepEmail } from "./steps/StepMail";
 import { StepVerifyCode } from "./steps/StepVerifyCode";
 import { StepAccountDetails, AccountDetailsData } from "./steps/StepAccountDetails";
 import styles from "./AuthForms.module.css";
+import { PAGES } from "@/config/pages.config";
 
 type RegisterStep = 1 | 2 | 3;
 
@@ -91,7 +92,7 @@ export default function RegisterForm() {
     }
 
     setUser(res.data);
-    router.push("/");
+    router.push(PAGES.HOME);
   };
 
   return (

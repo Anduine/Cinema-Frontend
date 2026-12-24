@@ -8,8 +8,6 @@ import { updateProfile, uploadAvatar, deleteAvatar } from "@/services/profile.se
 import { patchPreferences } from "@/services/preferences.service";
 import {
   changePassword,
-  updateTwoFactorConfig,
-  verifyTwoFactorSetup,
   revokeAllSessions,
   revokeSession,
 } from "@/services/auth.service";
@@ -18,7 +16,7 @@ import { SecurityTab } from "./tabs/SecurityTab";
 import { PreferencesTab } from "./tabs/PreferencesTab";
 import { Session, TwoFactorConfig, UserPreferences, UserProfile } from "@/types";
 import { NotificationType, useNotifications } from "@/contexts/NotificationsContext";
-import { useResendTimer } from "@/hooks/useResendTimer";
+import { useTwoFactorSetup } from "@/hooks/useTwoFactorSetup";
 import styles from "./Settings.module.css";
 
 type SettingsTab = "general" | "security" | "preferences";
@@ -35,11 +33,8 @@ export function SettingsContainer({ profile, twoFactor, preferences, sessions }:
   const { showNotify } = useNotifications();
   const [activeTab, setActiveTab] = useState<SettingsTab>("general");
   const [isSaving, setIsSaving] = useState(false);
-  const [twoFactorEnabled, setTwoFactorEnabled] = useState<boolean | null>(twoFactor?.isEnabled ?? null);
-  const [isTwoFactorPending, setIsTwoFactorPending] = useState(false);
   const [savedPreferences, setSavedPreferences] = useState(preferences);
   const [activeSessions, setActiveSessions] = useState(sessions);
-  const { secondsLeft, canResend, startTimer } = useResendTimer(60);
 
   const executeAction = async <T,>(
     action: () => Promise<ServiceResult<T>>,
@@ -82,38 +77,7 @@ export function SettingsContainer({ profile, twoFactor, preferences, sessions }:
     return res.ok;
   };
 
-  // Увімкнення двоетапне: спочатку код на пошту, потім його підтвердження
-  const handleRequestTwoFactor = async () => {
-    const res = await executeAction(
-      () => updateTwoFactorConfig({ isEnabled: true, method: "email" }),
-      "Код підтвердження надіслано на вашу пошту",
-      "info",
-    );
-    if (res.ok) {
-      setIsTwoFactorPending(true);
-      startTimer();
-    }
-  };
-
-  const handleVerifyTwoFactor = async (code: string) => {
-    const res = await executeAction(() => verifyTwoFactorSetup({ code }), "Двофакторну автентифікацію увімкнено");
-    if (res.ok) {
-      setTwoFactorEnabled(true);
-      setIsTwoFactorPending(false);
-    }
-  };
-
-  const handleDisableTwoFactor = async () => {
-    const res = await executeAction(
-      () => updateTwoFactorConfig({ isEnabled: false, method: "email" }),
-      "Двофакторну автентифікацію вимкнено",
-    );
-    if (res.ok) setTwoFactorEnabled(false);
-  };
-
-  const handleCancelTwoFactor = () => {
-    setIsTwoFactorPending(false);
-  };
+  const twoFactorSetup = useTwoFactorSetup(twoFactor, executeAction, (message) => showNotify(message, "error"));
 
   const handleRevokeSession = async (sessionId: string) => {
     const res = await executeAction(() => revokeSession(sessionId), "Сесію завершено");
@@ -185,19 +149,19 @@ export function SettingsContainer({ profile, twoFactor, preferences, sessions }:
 
           {activeTab === "security" && (
             <SecurityTab
-              isTwoFactorEnabled={twoFactorEnabled}
-              isTwoFactorPending={isTwoFactorPending}
+              twoFactorConfig={twoFactorSetup.config}
+              twoFactorSetup={twoFactorSetup.setup}
               email={profile.email}
-              secondsLeft={secondsLeft}
-              canResend={canResend}
+              secondsLeft={twoFactorSetup.secondsLeft}
+              canResend={twoFactorSetup.canResend}
               sessions={activeSessions}
               isSaving={isSaving}
               onChangePassword={handleChangePassword}
               onError={(text) => showNotify(text, "error")}
-              onRequestTwoFactor={handleRequestTwoFactor}
-              onVerifyTwoFactor={handleVerifyTwoFactor}
-              onCancelTwoFactor={handleCancelTwoFactor}
-              onDisableTwoFactor={handleDisableTwoFactor}
+              onStartTwoFactor={twoFactorSetup.start}
+              onSubmitTwoFactorPassword={twoFactorSetup.submitPassword}
+              onSubmitTwoFactorCode={twoFactorSetup.submitCode}
+              onCancelTwoFactor={twoFactorSetup.cancel}
               onRevokeSession={handleRevokeSession}
               onRevokeAllSessions={handleRevokeAllSessions}
             />

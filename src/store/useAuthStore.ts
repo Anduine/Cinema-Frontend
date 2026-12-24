@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { User } from "@/types";
 import { logout } from "@/services/auth.service";
+import { useRouter } from "next/router";
+import { PAGES } from "@/config/pages.config";
 
 interface AuthState {
   user: User;
@@ -18,5 +20,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (res) {
       set({ user: null, isLoading: false });
     }
+    const router = useRouter();
+    router.push(PAGES.HOME);
   },
 }));

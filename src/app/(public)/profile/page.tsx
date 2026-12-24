@@ -14,7 +14,7 @@ export async function generateMetadata() {
 async function PersonalProfile() {
   const profileResult = await getMyProfileServer();
 
-  if (profileResult.status === "unauthorized") redirect(getLoginURL(PAGES.PROFILE));
+  if (profileResult.status === "unauthorized") redirect(getLoginURL(PAGES.MY_PROFILE));
   if (profileResult.status !== "ok") return <ProfileLoadError />;
 
   return <ProfileView isPersonal={true} profile={profileResult.data.data} />;

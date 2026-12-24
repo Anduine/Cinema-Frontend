@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { TwoFactorMethod } from "@/types";
 import styles from "../AuthForms.module.css";
 
 interface Props {
+  method: TwoFactorMethod;
   email: string;
   sessionId: string;
   secondsLeft: number;
@@ -14,7 +16,17 @@ interface Props {
   onBack: () => void;
 }
 
-export function StepTwoFactorCode({ email, sessionId, secondsLeft, canResend, isSubmitting, onVerify, onResend, onBack }: Props) {
+export function StepTwoFactorCode({
+  method,
+  email,
+  sessionId,
+  secondsLeft,
+  canResend,
+  isSubmitting,
+  onVerify,
+  onResend,
+  onBack,
+}: Props) {
   const [code, setCode] = useState("");
 
   const handleCodeChange = (value: string) => {
@@ -37,7 +49,13 @@ export function StepTwoFactorCode({ email, sessionId, secondsLeft, canResend, is
     <form onSubmit={handleSubmit}>
       <h2 className={styles.title}>Двофакторна аутентифікація</h2>
       <p className={styles.subtitle}>
-        На пошту <strong>{email}</strong> надіслано 6-значний код для входу.
+        {method === "telegram" ? (
+          "Бот надіслав вам у Telegram 6-значний код для входу."
+        ) : (
+          <>
+            На пошту <strong>{email}</strong> надіслано 6-значний код для входу.
+          </>
+        )}
       </p>
 
       <div className={styles.inputGroup}>

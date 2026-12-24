@@ -46,7 +46,7 @@ function ProfileView({ profile, isPersonal }: Props) {
 
           {isPersonal && (
             <Link href="/settings" className={styles.editBtn}>
-              Редагувати профіль
+              Налаштування
             </Link>
           )}
         </div>

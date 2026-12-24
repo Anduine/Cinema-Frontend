@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import styles from "./SearchInput.module.css";
+import { PAGES } from "@/config/pages.config";
 
 function SearchInput() {
   const router = useRouter();
@@ -27,10 +28,10 @@ function SearchInput() {
       params.delete("q");
     }
 
-    if (pathname === "/movies" || pathname === "/series" || pathname === "/anime" || pathname === "/cartoons") {
+    if (pathname === PAGES.MOVIES || pathname === PAGES.SERIES || pathname === PAGES.ANIME || pathname === PAGES.CARTOONS) {
       router.push(`${pathname}?${params.toString()}`);
     } else {
-      router.push(`/catalog?${params.toString()}`);
+      router.push(`${PAGES.CATALOG}?${params.toString()}`);
     }
   };
 
@@ -39,8 +40,8 @@ function SearchInput() {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("q");
 
-    if (pathname === "/" || pathname.includes("/profile")) {
-      router.push("/catalog");
+    if (pathname === PAGES.HOME || pathname.includes(PAGES.MY_PROFILE)) {
+      router.push(PAGES.CATALOG);
     } else {
       router.push(`${pathname}?${params.toString()}`);
     }

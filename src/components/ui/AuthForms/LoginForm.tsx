@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/useAuthStore";
-import { login, verifyTwoFactor } from "@/services/auth.service";
+import { login, resendTwoFactorCode, verifyTwoFactor } from "@/services/auth.service";
 import { useResendTimer } from "@/hooks/useResendTimer";
+import { TwoFactorMethod } from "@/types";
 import { StepTwoFactorCode } from "./steps/StepTwoFactorCode";
 import styles from "./AuthForms.module.css";
 
@@ -20,47 +21,57 @@ export default function LoginForm({ nextPath }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [twoFaSessionId, setTwoFaSessionId] = useState("");
+  const [twoFaMethod, setTwoFaMethod] = useState<TwoFactorMethod>("email");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
-  const { secondsLeft, canResend, startTimer } = useResendTimer(300); // 5 хвилин TTL сесії 2FA
+  const { secondsLeft, canResend, startTimer } = useResendTimer(30); // пауза між кодами на бекенді
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setError("");
 
-    const res = await login({ email, password });
+    const result = await login({ email, password });
     setIsSubmitting(false);
 
-    if (!res) {
-      setError("Неправильний email або пароль");
+    if (!result.ok || !result.data) {
+      setError(result.error || "Не вдалося увійти. Спробуйте ще раз");
       return;
     }
+    const resData = result.data;
 
     // Двофакторна аутентифікація увімкнута — переходимо до введення коду.
-    if (res.requiresTwoFA && res.twoFaSessionId) {
-      setTwoFaSessionId(res.twoFaSessionId);
-      startTimer(res.ttlSeconds || 300);
+    if (resData.requiresTwoFA && resData.twoFaSessionId) {
+      setTwoFaSessionId(resData.twoFaSessionId);
+      setTwoFaMethod(resData.twoFaMethod ?? "email");
+      startTimer(resData.resendAfterSeconds);
       setStep(2);
       return;
     }
 
     // Успішний вхід без 2FA — токени вже установлені в куки бекендом.
-    if (res.user) {
-      setUser(res.user);
+    if (resData.user) {
+      setUser(resData.user);
       router.push(nextPath);
     }
   };
 
   const handleResendCode = async () => {
     if (!canResend || !twoFaSessionId) return;
-    // Повторна відправка коду — бекенд ініціює новий 2FA-код через сесію.
-    // Для простоти повторюємо вхід (оновлюємо код у сесії), оскільки endpoints
-    // повторної відправки для логіну не prevedeno. Можна додати окремий ендпоінт.
-    setError("Функція повторної відправки коду при вході додається окремо.");
+    setIsSubmitting(true);
+    setError("");
+
+    const res = await resendTwoFactorCode(twoFaSessionId);
+    setIsSubmitting(false);
+
+    if (!res.ok) {
+      setError(res.error || "Не вдалося надіслати код");
+      return;
+    }
+    startTimer(res.data?.resendAfterSeconds);
   };
 
   const handleVerifyCode = async (sessionId: string, code: string) => {
@@ -70,12 +81,12 @@ export default function LoginForm({ nextPath }: Props) {
     const res = await verifyTwoFactor({ sessionId, code });
     setIsSubmitting(false);
 
-    if (!res) {
-      setError("Невірний або прострочений код");
+    if (!res.ok || !res.data) {
+      setError(res.error || "Невірний або прострочений код");
       return;
     }
 
-    setUser(res.user);
+    setUser(res.data.user);
     router.push(nextPath);
   };
 
@@ -141,6 +152,7 @@ export default function LoginForm({ nextPath }: Props) {
 
         {step === 2 && (
           <StepTwoFactorCode
+            method={twoFaMethod}
             email={email}
             sessionId={twoFaSessionId}
             secondsLeft={secondsLeft}

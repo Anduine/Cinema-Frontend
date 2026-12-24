@@ -1,9 +1,12 @@
 export const PAGES = {
+  HOME: "/",
+
   MEDIA_PAGE: (slug: string) => `/m/${slug}`,
   MOVIES: "/movies",
   SERIES: "/series",
   ANIME: "/anime",
   CARTOONS: "/cartoons",
+  CATALOG: "/catalog",
 
   LOGIN: "/login",
   REGISTER: "/register",
@@ -13,7 +16,7 @@ export const PAGES = {
 
   SETTINGS: "/settings",
 
-  PROFILE: "/profile",
+  MY_PROFILE: "/profile",
   HISTORY: "/profile/history",
   FAVORITES: "/profile/favorites",
   WATCH_LATER: "/profile/watch-later",
